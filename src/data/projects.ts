@@ -78,8 +78,14 @@ export type Project = {
   year: string
   role: string
   description: Text
-  /** Latar thumbnail sekaligus latar hero studi kasus. */
+  /**
+   * Latar thumbnail sekaligus latar hero studi kasus. Kalau `thumbImage` diisi,
+   * warna ini yang mengisi bagian kosong di sisi gambar — jadi pilih warna yang
+   * sama dengan tepi gambarnya supaya menyatu.
+   */
   thumb: string
+  /** Mockup untuk kartu di halaman utama. Ditampilkan utuh (`contain`). */
+  thumbImage?: string
   /** Warna utama design system proyek tersebut. */
   color: string
   typo: string
@@ -691,14 +697,18 @@ export const projects: Project[] = [
       'Sistem monitoring & operasional produksi real-time untuk PT Harmonics Techindo Agung, Karawang.',
       'Real-time production monitoring & operations system for PT Harmonics Techindo Agung, Karawang.',
     ),
-    thumb: 'linear-gradient(135deg,#9A6634,#B07A3C)',
-    color: '#B07A3C',
+    // Maroon rata, disamakan dengan tepi mockup agar letterbox-nya tak terlihat.
+    thumb: '#6B2712',
+    thumbImage: '/assets/harmonics-mes.jpg',
+    color: '#FC5822',
     typo: 'General Sans / Inter',
     tools: 'Figma',
     detail: {
       name: 'Manufacturing Execution System',
       client: 'PT Harmonics Techindo Agung',
       date: '2024',
+      hero: '/assets/harmonics-mes.jpg',
+      heroFit: 'contain',
       desc: L(
         'Sistem monitoring & operasional produksi real-time yang mengendalikan lantai produksi — dari perintah kerja hingga metrik kualitas dan OEE.',
         'A real-time production monitoring & operations system controlling the floor — from work orders to quality metrics and OEE.',

@@ -28,6 +28,15 @@ export function Projects() {
             className="shadow-card hover:shadow-card-hover relative overflow-hidden rounded-[26px] border border-black/7 bg-white transition-[transform,box-shadow] duration-500 ease-(--ease-out-expo) hover:-translate-y-1.5"
           >
             <div className="relative aspect-[16/10] overflow-hidden" style={{ background: project.thumb }}>
+              {project.thumbImage && (
+                <img
+                  src={project.thumbImage}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 size-full object-contain"
+                />
+              )}
               <span className="pointer-events-none absolute top-4 left-4 rounded-full border border-black/6 bg-white/85 px-3 py-1.5 text-[11.5px] font-medium text-ink backdrop-blur-[10px]">
                 {t(project.category)}
               </span>

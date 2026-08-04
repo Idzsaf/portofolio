@@ -128,10 +128,32 @@ Karena memakai `BrowserRouter`, host harus mengarahkan semua path ke
 - **GitHub Pages** — perlu `base` di `vite.config.ts` dan salinan
   `index.html` sebagai `404.html`.
 
-## Yang belum terisi
+## Aset gambar
 
-Visual studi kasus sebagian besar masih placeholder. Yang sudah ada gambarnya
-hanya varian Takalar (hero, mockup mobile, mockup web admin) di
-`public/assets/`. Untuk mengisi sisanya, taruh file di `public/assets/` lalu
-tambahkan `hero` / `docs[].img` pada proyek terkait di `src/data/projects.ts`.
+Sudah terisi:
+
+| Proyek           | Aset                                                          |
+| ---------------- | ------------------------------------------------------------- |
+| `gov` — Takalar  | `takalar-hero.png`, `takalar-doc-mobile.png`, `takalar-doc-admin.png` |
+| `mes`            | `harmonics-mes.jpg` — dipakai sebagai thumbnail kartu dan hero studi kasus |
+
+Sisanya masih placeholder berlabel. Untuk mengisi:
+
+1. Optimalkan gambarnya dulu — mockup dari Figma biasanya jauh lebih besar dari
+   yang dibutuhkan:
+   ```bash
+   sips -s format jpeg -s formatOptions 92 -Z 2200 sumber.png --out public/assets/nama.jpg
+   ```
+2. Tambahkan di `src/data/projects.ts` pada proyek terkait:
+   - `thumbImage` — kartu di halaman utama
+   - `detail.hero` + `detail.heroFit` — hero studi kasus
+   - `detail.docs[].img` — grid dokumentasi
+
+Mockup yang punya latar sendiri (seperti `harmonics-mes.jpg`) sebaiknya memakai
+`heroFit: 'contain'`, lalu set `thumb` ke warna rata yang sama dengan tepi
+gambar agar area kosong di sisinya tidak terlihat sebagai letterbox.
+
+> **Catatan:** `takalar-doc-admin.png` berukuran 16,7 MB dan belum
+> dioptimalkan — perlu dikompres dengan perintah di atas sebelum situs
+> dipublikasikan.
 # portofolio
